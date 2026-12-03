@@ -1,0 +1,8 @@
+{
+  "name": "Zeno AI – Student Learning Assistant",
+  "description": "An intelligent student learning companion for academic subjects, coding practice, personal mentoring, and study planning powered by Llama via OpenRouter.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AURA AI – Student Learning Assistant</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="brand">
+          <span class="brand-mark">A</span>
+          <span class="brand-name">AURA AI</span>
+        </div>
+
+        <nav class="nav-list" aria-label="Dashboard sections">
+          <button class="nav-btn active" data-section="overview">Overview</button>
+          <button class="nav-btn" data-section="subject">Subject Knowledge</button>
+          <button class="nav-btn" data-section="coding">Coding Knowledge</button>
+          <button class="nav-btn" data-section="chat">Personal Chat</button>
+          <button class="nav-btn" data-section="guidance">Academic Guidance</button>
+          <button class="nav-btn" data-section="history">Learning History</button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <button id="theme-toggle" class="theme-btn" type="button">Toggle Dark Mode</button>
+        </div>
+      </aside>
+
+      <div class="main-column">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button id="menu-toggle" class="menu-btn" type="button" aria-label="Toggle menu">Menu</button>
+            <h1 id="page-title">Overview</h1>
+          </div>
+          <button id="quick-chat-btn" class="btn-primary" type="button">Ask AURA</button>
+        </header>
+
+        <main class="content">
+          <div id="config-warning" class="alert hidden" role="status"></div>
+
+          <!-- Overview -->
+          <section id="section-overview" class="section active">
+            <div class="card hero-card">
+              <p class="kicker">Student Learning Companion</p>
+              <h2>Understand concepts deeply, practice coding, and study with clarity.</h2>
+              <p class="muted">
+                AURA AI connects academic theory, line-by-line programming walkthroughs, and study planning to real-world applications.
+              </p>
+              <div class="hero-actions">
+                <button class="btn-primary" data-jump="chat" type="button">Start Learning Chat</button>
+                <button class="btn-secondary" data-jump="subject" type="button">Explore a Subject</button>
+              </div>
+            </div>
+
+            <div class="stats-grid">
+              <div class="stat-box"><span class="muted">Subjects Studied</span><strong id="stat-subject">0</strong></div>
+              <div class="stat-box"><span class="muted">Coding Sessions</span><strong id="stat-coding">0</strong></div>
+              <div class="stat-box"><span class="muted">Mentor Chats</span><strong id="stat-chat">0</strong></div>
+              <div class="stat-box"><span class="muted">Guidance Plans</span><strong id="stat-guidance">0</strong></div>
+            </div>
+          </section>
+
+          <!-- Subject Knowledge -->
+          <section id="section-subject" class="section">
+            <div class="split-grid">
+              <form id="subject-form" class="card form-card">
+                <h2>Explore an Academic Topic</h2>
+                <label>Subject
+                  <input id="subject-input" type="text" value="Physics" required />
+                </label>
+                <label>Learning Level
+                  <select id="subject-level">
+                    <option value="school">School / Beginner</option>
+                    <option value="high_school" selected>High School / Intermediate</option>
+                    <option value="college">College / Engineering</option>
+                  </select>
+                </label>
+                <label>Study Format
+                  <select id="subject-mode">
+                    <option value="full_guide">Full 6-Part Explanation</option>
+                    <option value="practice_questions">Practice Questions</option>
+                    <option value="notes_formulas">Short Notes & Formulas</option>
+                  </select>
+                </label>
+                <label>Topic
+                  <input id="subject-topic" type="text" placeholder="e.g., Newton's Second Law" required />
+                </label>
+                <label>Specific Doubt (Optional)
+                  <textarea id="subject-question" rows="3" placeholder="Ask a specific question..."></textarea>
+                </label>
+                <button class="btn-primary" type="submit">Generate Explanation</button>
+              </form>
+              <div id="subject-output" class="card output-card">
+                <p class="muted">Your structured six-part lesson will appear here.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Coding Knowledge -->
+          <section id="section-coding" class="section">
+            <div class="split-grid">
+              <form id="coding-form" class="card form-card">
+                <h2>Coding Practice & Mentor</h2>
+                <label>Language
+                  <select id="coding-language">
+                    <option value="Python">Python</option>
+                    <option value="C">C</option>
+                    <option value="C++">C++</option>
+                    <option value="Java">Java</option>
+                    <option value="JavaScript">JavaScript</option>
+                  </select>
+                </label>
+                <label>Mode
+                  <select id="coding-mode">
+                    <option value="explain">Explain Concept / Code</option>
+                    <option value="generate">Generate & Explain</option>
+                    <option value="debug">Debug / Fix Error</option>
+                    <option value="trace">Trace Output</option>
+                    <option value="practice">Practice Exercise (Hints)</option>
+                  </select>
+                </label>
+                <label>Question
+                  <textarea id="coding-question" rows="3" placeholder="What would you like to learn or debug?"></textarea>
+                </label>
+                <label>Code Snippet (Optional)
+                  <textarea id="coding-code" class="code-input" rows="6" placeholder="Paste code here..."></textarea>
+                </label>
+                <button class="btn-primary" type="submit">Run Coding Mentor</button>
+              </form>
+              <div id="coding-output" class="card output-card">
+                <p class="muted">Line-by-line explanations, bug fixes, and coding hints will appear here.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Personal Chat -->
+          <section id="section-chat" class="section">
+            <div class="card chat-shell">
+              <div class="chat-header">
+                <h2>Personal Mentor Chat</h2>
+                <button id="clear-chat-btn" class="btn-secondary" type="button">Clear Chat</button>
+              </div>
+              <div id="chat-messages" class="chat-messages"></div>
+              <form id="chat-form" class="chat-composer">
+                <textarea id="chat-input" rows="2" placeholder="Ask AURA AI anything... (Enter to send)"></textarea>
+                <button class="btn-primary" type="submit">Send</button>
+              </form>
+            </div>
+          </section>
+
+          <!-- Academic Guidance -->
+          <section id="section-guidance" class="section">
+            <div class="split-grid">
+              <form id="guidance-form" class="card form-card">
+                <h2>Academic & Study Planner</h2>
+                <label>Student Stage
+                  <input id="guidance-level" type="text" value="College / Undergraduate" required />
+                </label>
+                <label>Guidance Focus
+                  <select id="guidance-mode">
+                    <option value="study_plan">Study Plan & Revision Schedule</option>
+                    <option value="exam_prep">Exam Preparation Strategy</option>
+                    <option value="daily_goals">Daily Learning Goals</option>
+                    <option value="time_motivation">Time Management & Focus</option>
+                  </select>
+                </label>
+                <label>Exam or Learning Goal
+                  <input id="guidance-goal" type="text" placeholder="e.g., Prepare for midterms in 3 weeks" required />
+                </label>
+                <label>Subjects
+                  <input id="guidance-subjects" type="text" placeholder="e.g., Calculus, Python, Physics" required />
+                </label>
+                <label>Daily Study Hours
+                  <input id="guidance-hours" type="number" min="0.5" max="16" step="0.5" value="3" />
+                </label>
+                <label>Current Challenge (Optional)
+                  <textarea id="guidance-challenge" rows="2" placeholder="Describe your study challenge..."></textarea>
+                </label>
+                <button class="btn-primary" type="submit">Create Study Guidance</button>
+              </form>
+              <div id="guidance-output" class="card output-card">
+                <p class="muted">Your personalized study schedule and goals will appear here.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Learning History -->
+          <section id="section-history" class="section">
+            <div class="card">
+              <div class="chat-header">
+                <h2>Learning History</h2>
+                <button id="clear-history-btn" class="btn-secondary" type="button">Clear History</button>
+              </div>
+              <div id="history-list" class="history-list"></div>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+    <script src="/static/script.js"></script>
+  </body>
+</html>
